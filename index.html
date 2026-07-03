@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepPulse — Enterprise Placement Ecosystem</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">P</div>
+                <h1 class="logo-text">PrepPulse</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <li class="nav-item active" id="nav-dashboard" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Omni-Gateway</span>
+                </li>
+                <li class="nav-item" id="nav-roadmaps" data-view="roadmaps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <span>Upskilling Roadmaps</span>
+                </li>
+                <li class="nav-item" id="nav-practice" data-view="practice">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Practice Engine</span>
+                </li>
+                <li class="nav-item" id="nav-jam" data-view="jam">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7a2 2 0 0 0-2.45-1.45L16 7V5a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2l4.55 1.45A2 2 0 0 0 23 17V7z"></path></svg>
+                    <span>JAM Interview Arena</span>
+                </li>
+                <li class="nav-item" id="nav-resume" data-view="resume">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Resume Matcher</span>
+                </li>
+                <li class="nav-item" id="nav-compiler" data-view="compiler">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>Sandbox Compiler</span>
+                </li>
+                <li class="nav-item" id="nav-schema" data-view="schema">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                    <span>Database Schema</span>
+                </li>
+            </nav>
+            
+            <!-- Sidebar Telemetry System -->
+            <div class="sidebar-telemetry">
+                <div class="telemetry-header">
+                    <span>Engine Telemetry</span>
+                    <div class="pulse-dot"></div>
+                </div>
+                <div class="telemetry-row">
+                    <span class="telemetry-label">Active Users:</span>
+                    <span class="telemetry-value" id="sidebar-active-users">124,192</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="telemetry-label">Sandbox Node:</span>
+                    <span class="telemetry-value" style="color: var(--accent-teal);">HEALTHY</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="telemetry-label">Redis Indexer:</span>
+                    <span class="telemetry-value">ZADD:OK</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Area Layout -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" rx="8" ry="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search prep materials (SQL, DBMS, Window Functions)..." id="header-search-bar">
+                </div>
+                
+                <div class="user-profile">
+                    <div class="membership-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 22h20L12 2z"></path></svg>
+                        <span>Enterprise Console v2.5</span>
+                    </div>
+                    <div class="profile-avatar" title="Membership Account Console">PP</div>
+                </div>
+            </header>
+            
+            <!-- 1. Omni-Channel Gateway (Platform Homepage) -->
+            <section class="view-panel active" id="view-dashboard">
+                <div class="dashboard-grid">
+                    <!-- Hero banner -->
+                    <div class="hero-banner">
+                        <div class="hero-content">
+                            <span class="hero-tag">Enterprise Ecosystem</span>
+                            <h2 class="hero-headline">ACCELERATE YOUR TECHNICAL PLACEMENT ENGINE</h2>
+                            <p class="hero-desc">Access 200+ target framework paths built with verified enterprise recruitment patterns. Learn systematically with structured roadmaps, high-fidelity mock practice tests, and interactive soft-skills feedback consoles.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary" id="hero-btn-membership">Enter Membership Console</button>
+                                <button class="btn btn-secondary" id="hero-btn-benchmark">Initialize Free Assessment</button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="pulse-scanner">
+                                <div class="pulse-logo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Telemetry System Ticker -->
+                    <div class="telemetry-ticker-bar">
+                        <div class="ticker-title">
+                            <div class="pulse-dot"></div>
+                            <span>SYSTEM LIVE STATUS</span>
+                        </div>
+                        <div class="ticker-content">
+                            <div class="ticker-item">⚡ <span>TCS NQT Track Active</span> (124K users online)</div>
+                            <div class="ticker-item">⚡ <span>Accenture Elevate</span> window closes in 48 hours</div>
+                            <div class="ticker-item">⚡ <span>Go Compilers</span> running on Docker (0.04s latency)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Direct Taxonomy Selection -->
+                    <div class="taxonomy-section">
+                        <h3 class="taxonomy-title">Direct Routing Engines</h3>
+                        <div class="taxonomy-grid">
+                            <div class="glass-card tax-card" data-route="roadmaps">
+                                <div class="tax-icon-wrap">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                                </div>
+                                <h3>Company Roadmaps</h3>
+                                <p>Analyze structured syllabus tracks for key placement assessments.</p>
+                                <span class="tax-link">Explore Tracks &rarr;</span>
+                            </div>
+                            <div class="glass-card tax-card" data-route="compiler">
+                                <div class="tax-icon-wrap">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                </div>
+                                <h3>Coding Systems</h3>
+                                <p>Run interactive code payloads directly inside isolated compiling sandboxes.</p>
+                                <span class="tax-link">Review Engines &rarr;</span>
+                            </div>
+                            <div class="glass-card tax-card" data-route="practice">
+                                <div class="tax-icon-wrap">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="15" y2="17"></line></svg>
+                                </div>
+                                <h3>Quant & Aptitude</h3>
+                                <p>Verify mathematical analytics and logic vectors on high-fidelity mocks.</p>
+                                <span class="tax-link">Solve Modules &rarr;</span>
+                            </div>
+                            <div class="glass-card tax-card" data-route="jam">
+                                <div class="tax-icon-wrap">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                                </div>
+                                <h3>Soft-Skills simulation</h3>
+                                <p>Simulate soft skill interview prompts with voice triggers and fluency trackers.</p>
+                                <span class="tax-link">Analyze Roadmap &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Placement Dispatch Feed -->
+                    <div class="placement-feed-section">
+                        <h3 class="taxonomy-title">Real-Time Placement Dispatch Feed</h3>
+                        <div class="dispatch-feed-scroll">
+                            <div class="glass-card dispatch-card">
+                                <div class="dispatch-header">
+                                    <div class="company-logo-text">Capgemini</div>
+                                    <span class="status-badge status-active">Active</span>
+                                </div>
+                                <h4>Off-Campus Recruitment Drive</h4>
+                                <div class="dispatch-details">
+                                    <div><strong>Batch Target:</strong> 2024/25/26</div>
+                                    <div><strong>Eligibility:</strong> B.E/B.Tech</div>
+                                    <div><strong>Status:</strong> Active Stream</div>
+                                    <div><strong>Proficiency:</strong> Data Systems</div>
+                                </div>
+                                <div class="dispatch-action">
+                                    <button class="btn btn-secondary btn-apply-dispatch" style="padding: 8px 16px;">Apply Via Portal</button>
+                                    <button class="btn btn-primary btn-blueprint-dispatch" style="padding: 8px 16px;">View Blueprint</button>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card dispatch-card">
+                                <div class="dispatch-header">
+                                    <div class="company-logo-text">Cognizant</div>
+                                    <span class="status-badge status-active">Active</span>
+                                </div>
+                                <h4>Technical Tracks Placement</h4>
+                                <div class="dispatch-details">
+                                    <div><strong>Batch Target:</strong> 2024/2025</div>
+                                    <div><strong>Eligibility:</strong> CSE/IT/ECE</div>
+                                    <div><strong>Status:</strong> Recruiting</div>
+                                    <div><strong>Proficiency:</strong> CS Core</div>
+                                </div>
+                                <div class="dispatch-action">
+                                    <button class="btn btn-secondary btn-apply-dispatch" style="padding: 8px 16px;">Apply Via Portal</button>
+                                    <button class="btn btn-primary btn-blueprint-dispatch" style="padding: 8px 16px;">View Blueprint</button>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card dispatch-card">
+                                <div class="dispatch-header">
+                                    <div class="company-logo-text">Accenture</div>
+                                    <span class="status-badge status-closing" style="color: var(--accent-pink); border-color: rgba(255, 121, 198, 0.3);">Closing Soon</span>
+                                </div>
+                                <h4>Associate Software Engineer</h4>
+                                <div class="dispatch-details">
+                                    <div><strong>Batch Target:</strong> 2024/2025</div>
+                                    <div><strong>Eligibility:</strong> All Graduates</div>
+                                    <div><strong>Status:</strong> Stream Ending</div>
+                                    <div><strong>Proficiency:</strong> Aptitude & DSA</div>
+                                </div>
+                                <div class="dispatch-action">
+                                    <button class="btn btn-secondary btn-apply-dispatch" style="padding: 8px 16px;">Apply Via Portal</button>
+                                    <button class="btn btn-primary btn-blueprint-dispatch" style="padding: 8px 16px;">View Blueprint</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2. Career Upskilling Roadmaps View -->
+            <section class="view-panel" id="view-roadmaps">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Complete Career Upskilling Roadmaps</h2>
+                    <p class="section-subtitle">Structured roadmap nodes mapped natively to performance analytics engines.</p>
+                </div>
+                
+                <div class="roadmaps-layout">
+                    <div class="roadmaps-main">
+                        <div class="track-toggle-bar">
+                            <button class="track-toggle-btn active" id="track-btn-analytics">Data Analytics Track</button>
+                            <button class="track-toggle-btn" id="track-btn-cs">CS Fundamentals Track</button>
+                        </div>
+                        
+                        <!-- Interactive node map -->
+                        <div class="roadmap-graph-container" id="roadmap-nodes-container">
+                            <!-- Dynamic Content loaded from JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar details -->
+                    <aside class="roadmap-sidebar">
+                        <div class="glass-card analytics-progress-card">
+                            <h3>Track Progress</h3>
+                            <div class="circular-progress">
+                                <svg>
+                                    <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                                    <circle class="progress-bar" id="roadmap-circle-bar" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                                </svg>
+                                <span class="progress-text" id="roadmap-progress-percent">0%</span>
+                            </div>
+                            <p class="section-subtitle" id="roadmap-progress-summary">0 of 3 phases completed</p>
+                        </div>
+                        
+                        <div class="glass-card syllabus-card">
+                            <h3 id="roadmap-active-node-title">Syllabus Guidelines</h3>
+                            <p class="section-subtitle" id="roadmap-active-node-desc">Click on a roadmap node to explore core concepts and curriculum parameters.</p>
+                            <div class="topic-list" id="roadmap-topic-list">
+                                <!-- Dynamic Syllabus Checklist loaded from JS -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+            
+            <!-- 3. Practice Engine View -->
+            <section class="view-panel" id="view-practice">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">High-Fidelity Practice Engine & Telemetry Layout</h2>
+                    <p class="section-subtitle">Simulate real-time technical placement assessments with analytical solution projections.</p>
+                </div>
+                
+                <div class="practice-layout">
+                    <div class="question-panel glass-card">
+                        <div class="question-header">
+                            <div class="question-meta">SESSION: <span>Quantitative Aptitude</span></div>
+                            <div class="question-meta">Progress: <span>Question 12 of 45</span></div>
+                        </div>
+                        
+                        <div class="question-statement" id="practice-question-body">
+                            Worker Alpha can complete a targeted deployment routine in 12 days. Worker Beta registers an efficiency scale improvement of exactly 60% relative to Worker Alpha. Compute the precise execution duration required for Worker Beta to process the same payload independently.
+                        </div>
+                        
+                        <div class="options-container" id="practice-options-wrapper">
+                            <!-- Options loaded dynamically -->
+                        </div>
+                        
+                        <div class="question-footer">
+                            <button class="btn btn-secondary" id="practice-btn-stash">Stash for Re-Evaluation</button>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-primary" id="practice-btn-transmit">Transmit Progress</button>
+                                <button class="btn btn-secondary" id="practice-btn-next" style="display: none;">Next Vector &rarr;</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Solutions Analytics -->
+                        <div class="solution-analytics-drawer" id="practice-solution-drawer">
+                            <div class="solution-header-drawer">
+                                <h3>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                    Dynamical Solution Analytics Engine
+                                </h3>
+                                <span style="font-size: 12px; color: var(--accent-cyan);">DEPLOY ANALYTICAL PROSE MATRIX &darr;</span>
+                            </div>
+                            <div class="prose-matrix" id="practice-solution-body">
+                                Loading solution matrix details...
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <aside class="practice-sidebar">
+                        <div class="glass-card">
+                            <h3>Assessment Telemetry</h3>
+                            <p class="section-subtitle" style="margin-bottom: 16px;">Telemetry markers calculated dynamically over active client session.</p>
+                            <div class="practice-stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-val" id="practice-stat-time">02:14</div>
+                                    <div class="stat-lbl">Time Elapsed</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-val" id="practice-stat-acc">83%</div>
+                                    <div class="stat-lbl">Overall Accuracy</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-val" id="practice-stat-solved">11/45</div>
+                                    <div class="stat-lbl">Solved Nodes</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-val" style="color: var(--accent-purple);">415</div>
+                                    <div class="stat-lbl">Global Rank</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+            
+            <!-- 4. JAM Presentation Console (The "JAM" Simulation Node) -->
+            <section class="view-panel" id="view-jam">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Dynamic Interview & Presentation Console (The "JAM" Simulation Node)</h2>
+                    <p class="section-subtitle">Simulate real-time technical presentation layers, soft skill checkpoints, and automated verbal feedback sessions.</p>
+                </div>
+                
+                <div class="jam-layout">
+                    <div class="jam-workspace glass-card">
+                        <div class="evaluation-shield">
+                            <div class="shield-prompt">
+                                <span>Assigned Presentation Prompt:</span>
+                                <strong id="jam-active-prompt">"The Impact of Cloud Computing Scale on Modern E-Commerce Platforms."</strong>
+                            </div>
+                            <div class="shield-clocks">
+                                <div class="clock-widget">
+                                    <div class="clock-val" id="jam-prep-clock">00:45</div>
+                                    <div class="clock-lbl">Prep Clock</div>
+                                </div>
+                                <div class="clock-widget">
+                                    <div class="clock-val" id="jam-delivery-clock">01:00</div>
+                                    <div class="clock-lbl">Oral Presentation</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Webcam Feed Sandbox Mock -->
+                        <div class="webcam-panel-mock">
+                            <canvas class="camera-feed-canvas" id="jam-camera-canvas"></canvas>
+                            
+                            <div class="camera-overlay-markers">
+                                <div>[CAMERA CAPTURE MODE ACTIVE]</div>
+                                <div style="text-align: right;">GRID ALIGN: NORMAL</div>
+                            </div>
+                            
+                            <div class="rec-indicator" id="jam-recording-badge" style="display: none;">
+                                <div style="width: 8px; height: 8px; background-color: var(--accent-pink); border-radius: 50%;"></div>
+                                LIVE CAPTURING
+                            </div>
+                            
+                            <!-- Audio wave levels -->
+                            <div class="audio-waveform-visualizer" id="jam-waveforms">
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-secondary" id="jam-btn-change-prompt">Request New Prompt</button>
+                            <button class="btn btn-primary" id="jam-btn-action">Initialize Voice Terminal</button>
+                        </div>
+                    </div>
+                    
+                    <aside class="jam-feedback-console">
+                        <div class="glass-card" style="display: flex; flex-direction: column; height: 100%;">
+                            <h3>Real-Time Feedback Sensor</h3>
+                            <p class="section-subtitle" style="margin-bottom: 20px;">Context Insight Engine metrics refreshing instantly over local client nodes.</p>
+                            
+                            <div class="feedback-meter-row">
+                                <div class="meter-card">
+                                    <div class="meter-header">
+                                        <span>Speech Pace</span>
+                                    </div>
+                                    <div class="meter-val" id="jam-stat-wpm">0 WPM</div>
+                                    <p class="section-subtitle" style="margin: 4px 0 8px 0;" id="jam-txt-wpm">Idle state</p>
+                                    <div class="meter-track"><div class="meter-fill" id="jam-fill-wpm"></div></div>
+                                </div>
+                                <div class="meter-card">
+                                    <div class="meter-header">
+                                        <span>Audio Volume</span>
+                                    </div>
+                                    <div class="meter-val" id="jam-stat-volume">Stable</div>
+                                    <p class="section-subtitle" style="margin: 4px 0 8px 0;" id="jam-txt-volume">0 dB</p>
+                                    <div class="meter-track"><div class="meter-fill" id="jam-fill-volume"></div></div>
+                                </div>
+                            </div>
+                            
+                            <div class="feedback-meter-row" style="margin-top: 16px;">
+                                <div class="meter-card" style="width: 100%; grid-column: span 2;">
+                                    <div class="meter-header">
+                                        <span>Filler Words Count</span>
+                                        <span id="jam-stat-fillers" class="telemetry-value" style="color: var(--accent-pink); font-size: 16px;">0</span>
+                                    </div>
+                                    <p class="section-subtitle">Avoid transitional fillers ("Um", "Ah", "Like").</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Recommendations block -->
+                            <div class="recommendations-box glass-card" style="margin-top: 20px; flex-grow: 1; padding: 16px;">
+                                <h4>Core Recommendations</h4>
+                                <div class="rec-list" id="jam-rec-list">
+                                    <div class="rec-item">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                                        <span>System waiting for voice recording initialization. Click Initialize above to begin.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+            
+            <!-- 5. LLM Resume Matcher View -->
+            <section class="view-panel" id="view-resume">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Dynamic LLM-Driven Candidate Resume Analyzer</h2>
+                    <p class="section-subtitle">Process resume document nodes and extract company-matching profile parameters instantly.</p>
+                </div>
+                
+                <div class="resume-layout">
+                    <div class="resume-uploader-panel glass-card">
+                        <h3>Input Repository</h3>
+                        <p class="section-subtitle" style="margin-bottom: 16px;">Upload a document or copy/paste raw resume text node parameters.</p>
+                        
+                        <div class="drag-drop-zone" id="resume-drag-zone">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+                            <p>Drag and drop resume PDF / DOCX here</p>
+                            <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Supports standard single-column profiles</p>
+                        </div>
+                        
+                        <div class="resume-paste-area">
+                            <label for="resume-text-input">Raw Text Area</label>
+                            <textarea id="resume-text-input" placeholder="Paste resume contents here (e.g. skills, experience, query achievements, projects)..."></textarea>
+                        </div>
+                        
+                        <!-- Analyzer logs -->
+                        <div class="extractor-logs-card" id="resume-extractor-logs">
+                            <div class="log-entry">[SYSTEM] Extractor microservice offline. Input text node to initialize compilation.</div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="resume-btn-analyze" style="width: 100%;">Run LLM Extractor Matching</button>
+                    </div>
+                    
+                    <div class="resume-results-panel glass-card">
+                        <h3>Company Alignments & Scoring</h3>
+                        <p class="section-subtitle" style="margin-bottom: 20px;">Structured extraction mappings computed against company placement schemas.</p>
+                        
+                        <div class="match-scores-grid">
+                            <div class="company-match-card">
+                                <div>
+                                    <div class="comp-name">Capgemini Match</div>
+                                    <span class="section-subtitle">Data Systems core</span>
+                                </div>
+                                <div class="match-badge" id="resume-score-capg">--%</div>
+                            </div>
+                            <div class="company-match-card">
+                                <div>
+                                    <div class="comp-name">Cognizant Match</div>
+                                    <span class="section-subtitle">CS Core Architecture</span>
+                                </div>
+                                <div class="match-badge" id="resume-score-cogn">--%</div>
+                            </div>
+                            <div class="company-match-card">
+                                <div>
+                                    <div class="comp-name">TCS NQT Match</div>
+                                    <span class="section-subtitle">Quant & Core Coding</span>
+                                </div>
+                                <div class="match-badge" id="resume-score-tcs">--%</div>
+                            </div>
+                            <div class="company-match-card">
+                                <div>
+                                    <div class="comp-name">Accenture Match</div>
+                                    <span class="section-subtitle">Aptitude & Operations</span>
+                                </div>
+                                <div class="match-badge" id="resume-score-acen">--%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-breakdown-card glass-card" style="margin-top: 16px; flex-grow: 1; padding: 16px;">
+                            <h3>Key Recommendations & Vector Corrections</h3>
+                            <div class="breakdown-list" id="resume-breakdown-list">
+                                <div class="breakdown-item">Waiting for active candidate resume analysis trigger...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 6. Code Compiler Sandbox View -->
+            <section class="view-panel" id="view-compiler">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Containerized Sandbox Code Compilation Subsystem</h2>
+                    <p class="section-subtitle">Execute coding scripts in isolated, resource-constrained environments.</p>
+                </div>
+                
+                <div class="compiler-layout">
+                    <div class="compiler-workspace glass-card">
+                        <div class="compiler-toolbar">
+                            <select class="editor-selector" id="compiler-lang-select">
+                                <option value="python">Python 3.12</option>
+                                <option value="cpp">C++ 20 (GCC)</option>
+                                <option value="java">Java 21 (OpenJDK)</option>
+                                <option value="go">Go 1.22</option>
+                            </select>
+                            <span class="section-subtitle" style="font-family: var(--font-mono); font-size: 11px;">Container: sandbox_x64_08</span>
+                        </div>
+                        
+                        <div class="editor-container">
+                            <div class="editor-area-wrapper">
+                                <div class="editor-gutters" id="compiler-gutters">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                                </div>
+                                <textarea class="editor-textarea" id="compiler-textarea" spellcheck="false"># Dynamic code payload execution
+def evaluate_deployment(days, scale_improvement):
+    # Calculate duration ratio
+    ratio = 100 / (100 + scale_improvement)
+    duration = days * ratio
+    return duration
+
+# Running test evaluation case
+result = evaluate_deployment(12, 60)
+print(f"Worker Beta Execution Duration: {result} Days")
+</textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="custom-input-box">
+                            <label class="section-subtitle" style="font-weight: 600;">Custom Execution Arguments (stdin)</label>
+                            <textarea id="compiler-stdin" placeholder="Input execution arguments line by line..."></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-secondary" id="compiler-btn-reset">Reset Code Template</button>
+                            <button class="btn btn-primary" id="compiler-btn-run">Execute Code Payload</button>
+                        </div>
+                    </div>
+                    
+                    <div class="compiler-terminal-panel">
+                        <div class="terminal-box" id="compiler-terminal">
+                            <div class="terminal-header-line">Sandbox Terminal v1.2</div>
+                            <div class="terminal-line meta">Isolated container ready. Write code payload and click Execute.</div>
+                        </div>
+                        
+                        <div class="glass-card test-cases-card">
+                            <h3>Subsystem Unit Telemetry</h3>
+                            <div class="topic-list">
+                                <div class="case-row">
+                                    <span>Case 1: Standard payload calculation</span>
+                                    <span class="case-badge case-pending" id="compiler-badge-c1">Pending</span>
+                                </div>
+                                <div class="case-row">
+                                    <span>Case 2: Zero boundary condition</span>
+                                    <span class="case-badge case-pending" id="compiler-badge-c2">Pending</span>
+                                </div>
+                                <div class="case-row">
+                                    <span>Case 3: Extreme scale ratio load</span>
+                                    <span class="case-badge case-pending" id="compiler-badge-c3">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 7. Database Schema Viewer View -->
+            <section class="view-panel" id="view-schema">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Core Schema Blueprint (Relational Entity Framework)</h2>
+                    <p class="section-subtitle">Interactive PostgreSQL database schema catalog and schema mapping console.</p>
+                </div>
+                
+                <div class="schema-layout">
+                    <aside class="schema-sidebar">
+                        <button class="table-list-btn active" data-table="users">users (Core account)</button>
+                        <button class="table-list-btn" data-table="subscriptions">subscriptions (Entitlement)</button>
+                        <button class="table-list-btn" data-table="questions">questions (Storage)</button>
+                        <button class="table-list-btn" data-table="user_progress">user_progress (Telemetry)</button>
+                    </aside>
+                    
+                    <div class="schema-main">
+                        <div class="glass-card table-details-panel">
+                            <h3 id="schema-table-title">TABLE: users</h3>
+                            <p class="section-subtitle" id="schema-table-desc">Stores core user account data and credentials hashes.</p>
+                            
+                            <div class="table-columns-grid" id="schema-columns-wrapper">
+                                <!-- Table columns loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- ER Diagram visualization -->
+                        <div class="glass-card er-diagram-card">
+                            <h3>Relational Entity Relationships</h3>
+                            <div class="er-nodes-wrap">
+                                <div class="er-node">
+                                    <h5>users</h5>
+                                    <p>Primary Key: id</p>
+                                </div>
+                                <div class="er-arrow arrow-1"></div>
+                                <div class="er-node">
+                                    <h5>subscriptions</h5>
+                                    <p>Foreign Key: user_id</p>
+                                </div>
+                                <div class="er-arrow arrow-2"></div>
+                                <div class="er-node">
+                                    <h5>user_progress</h5>
+                                    <p>Index Lookup</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Query Terminal -->
+                        <div class="glass-card sql-console-panel">
+                            <h3>SQL Terminal Query Simulator</h3>
+                            <p class="section-subtitle">Input custom SELECT statements to verify query indexes and mappings.</p>
+                            <div class="sql-input-wrap">
+                                <input type="text" id="schema-sql-input" value="SELECT * FROM subscriptions WHERE is_active = true;">
+                                <button class="btn btn-primary" id="schema-btn-execute-sql" style="padding: 10px 20px;">Run Query</button>
+                            </div>
+                            <div class="sql-shortcuts-list">
+                                <button class="sql-shortcut-btn" data-sql="SELECT * FROM users LIMIT 3;">select users</button>
+                                <button class="sql-shortcut-btn" data-sql="SELECT * FROM subscriptions WHERE tier_level = 'Premium';">select premium tiers</button>
+                                <button class="sql-shortcut-btn" data-sql="SELECT id, category, company_tag FROM questions;">select question tags</button>
+                                <button class="sql-shortcut-btn" data-sql="EXPLAIN ANALYZE SELECT * FROM questions WHERE company_tag = 'Capgemini';">explain indexing</button>
+                            </div>
+                            
+                            <div class="sql-result-table-box" id="schema-sql-result">
+                                <!-- Results shown in table -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Fluency Report Modal Overlay (JAM Arena) -->
+    <div class="fluency-report-modal" id="jam-report-modal">
+        <div class="report-content-card">
+            <div class="report-header">
+                <h3>Fluency Report Matrix</h3>
+                <span class="section-subtitle" style="font-family: var(--font-mono);">NODE_JAM_REPORT_V2.5</span>
+            </div>
+            
+            <div class="report-score-grid">
+                <div class="score-card">
+                    <div class="score-val" id="jam-modal-score-overall">0/100</div>
+                    <div class="score-lbl">Overall Matrix Score</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-val" id="jam-modal-score-fluency">0/10</div>
+                    <div class="score-lbl">Fluency & Tone</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-val" id="jam-modal-score-vocab">0/10</div>
+                    <div class="score-lbl">Architectural Vocabulary</div>
+                </div>
+            </div>
+            
+            <div class="report-metrics-list">
+                <div class="report-metric-item">
+                    <span class="telemetry-label">Assigned Prompt:</span>
+                    <span class="telemetry-value" id="jam-modal-prompt">--</span>
+                </div>
+                <div class="report-metric-item">
+                    <span class="telemetry-label">Speech Delivery Time:</span>
+                    <span class="telemetry-value" id="jam-modal-time">0s</span>
+                </div>
+                <div class="report-metric-item">
+                    <span class="telemetry-label">Average Speech Pace:</span>
+                    <span class="telemetry-value" id="jam-modal-pace">0 WPM</span>
+                </div>
+                <div class="report-metric-item">
+                    <span class="telemetry-label">Transition Fillers Detected:</span>
+                    <span class="telemetry-value" id="jam-modal-fillers" style="color: var(--accent-pink);">0</span>
+                </div>
+            </div>
+            
+            <div class="report-actions">
+                <button class="btn btn-primary" id="jam-btn-close-modal">Accept Fluency Matrix & Return</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Integration -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
